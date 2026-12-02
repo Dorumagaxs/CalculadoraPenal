@@ -1,0 +1,547 @@
+:root {
+  --bg: #1b1d21;
+  --card: #22252a;
+  --inner: #262a30;
+  --input: #2c3037;
+  --border: #3c414b;
+  --fg: #d6d2c4;
+  --fg-claro: #efe9da;
+  --fg-suave: #9a9da5;
+  --ouro: #e0b062;
+  --azul: #5b8cc0;
+  --azul-hover: #72a0d2;
+  --verde: #9cc391;
+  --vermelho: #e07272;
+  --btn-sec: #323741;
+  --btn-sec-hover: #3f4552;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ouro);
+}
+
+/* Cabeçalho */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--card);
+  border: 1.5px solid var(--ouro);
+  color: var(--ouro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg-claro);
+}
+
+.header-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--fg-suave);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botões */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  color: var(--fg-claro);
+}
+
+.btn:focus-visible,
+.check-card:focus-visible,
+.input:focus-visible,
+.combo-btn:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--azul);
+  color: #ffffff;
+  font-size: 13px;
+  padding: 9px 16px;
+}
+
+.btn-primary:hover {
+  background-color: var(--azul-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-sec);
+  color: var(--fg-claro);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-sec-hover);
+}
+
+.btn-ghost {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  background-color: var(--btn-sec-hover);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+}
+
+/* Check cards alternativos */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.check-card {
+  width: 100%;
+  text-align: left;
+  background-color: var(--inner);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--fg-claro);
+  font-family: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.check-card:hover {
+  border-color: var(--fg-suave);
+}
+
+.check-card.is-active {
+  border-color: var(--azul);
+}
+
+.check-card-compact {
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.check-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border);
+  background-color: var(--input);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.check-card-compact .check-box {
+  margin-top: 0;
+}
+
+.check-card.is-active .check-box {
+  background-color: var(--azul);
+  border-color: var(--azul);
+  color: #ffffff;
+}
+
+.check-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-claro);
+}
+
+.check-desc {
+  font-size: 12px;
+  color: var(--fg-suave);
+  margin-top: 2px;
+}
+
+/* Painéis internos e entradas */
+.inner-box {
+  background-color: var(--inner);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 12px;
+}
+
+.inner-box + .inner-box {
+  margin-top: 10px;
+}
+
+.inner-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-claro);
+  margin-bottom: 8px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 12px;
+  color: var(--fg-suave);
+}
+
+.input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  background-color: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg-claro);
+  font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--fg-suave);
+}
+
+.input.is-invalid {
+  border-color: var(--vermelho);
+}
+
+.input-sm {
+  height: 30px;
+  font-size: 12px;
+}
+
+.input-w-sm {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.input-w-md {
+  width: 155px;
+  flex-shrink: 0;
+}
+
+/* Fases (duas colunas) */
+.phase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.phase-row + .phase-row {
+  margin-top: 10px;
+}
+
+.phase-divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--border);
+}
+
+.phase-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-claro);
+}
+
+.inline-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--fg-suave);
+}
+
+.phase-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-suave);
+}
+
+.result-ppl {
+  font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-claro);
+}
+
+.result-ppl-gold {
+  color: var(--ouro);
+}
+
+.result-ppl-green {
+  color: var(--verde);
+}
+
+.result-ppl-lg {
+  font-size: 18px;
+}
+
+.result-multa {
+  font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.result-obs {
+  font-size: 11px;
+  color: var(--ouro);
+  min-height: 16px;
+}
+
+/* Combobox editável (seletor de fração na pena mínima) */
+.selector-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.combo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 112px;
+}
+
+.combo .input {
+  padding-right: 30px;
+}
+
+.combo-btn {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 26px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--azul);
+  color: #ffffff;
+  font-size: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-btn:hover {
+  background-color: var(--azul-hover);
+}
+
+.combo-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.combo-option {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 8px;
+  color: var(--fg-claro);
+  font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.combo-option:hover {
+  background-color: var(--btn-sec-hover);
+}
+
+/* Concurso de crimes */
+.concurso-section-panel {
+  margin-top: 10px;
+}
+
+.material-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Rodapé */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-footer.is-material-active {
+  border-color: var(--verde);
+}
+
+.footer-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-actions {
+  margin-left: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 720px) {
+  .grid-2,
+  .grid-3,
+  .phase-row {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

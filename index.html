@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Penal — Dosimetria da Pena</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-container">
+
+    <!-- Cabeçalho -->
+    <header class="card app-header">
+      <div class="header-brand">
+        <span class="brand-badge" aria-hidden="true">§</span>
+        <div>
+          <h1 class="header-title">Calculadora Penal — Dosimetria da Pena</h1>
+          <p class="header-subtitle">Sistema trifásico (art. 68 CP) · Campos vazios = 0 · Art. 11 CP</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-exemplo" type="button" class="btn btn-secondary">Exemplo</button>
+        <button id="btn-limpar" type="button" class="btn btn-ghost">Limpar tudo</button>
+      </div>
+    </header>
+
+    <!-- Forma de Cálculo da Pena-Base -->
+    <section class="card" aria-labelledby="titulo-modo-base">
+      <h2 id="titulo-modo-base" class="card-title">Forma de Cálculo da Pena-Base</h2>
+      <div class="grid-2" role="radiogroup" aria-label="Forma de cálculo da pena-base">
+        <button
+          id="btn-modo-intervalo"
+          type="button"
+          class="check-card is-active"
+          role="radio"
+          aria-checked="true"
+          data-modo="intervalo"
+        >
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span>
+            <span class="check-title" style="display:block">Intervalo entre pena máxima e mínima</span>
+            <span class="check-desc" style="display:block">Incremento de (Máxima − Mínima) ÷ 8 por circunstância</span>
+          </span>
+        </button>
+
+        <button
+          id="btn-modo-minima"
+          type="button"
+          class="check-card"
+          role="radio"
+          aria-checked="false"
+          data-modo="minima"
+        >
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span>
+            <span class="check-title" style="display:block">Pena mínima</span>
+            <span class="check-desc" style="display:block">Fração ajustável sobre a pena mínima por circunstância</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Limites da Pena Cominada -->
+    <section class="card" aria-labelledby="titulo-limites">
+      <h2 id="titulo-limites" class="card-title">Limites da Pena Cominada em Abstrato</h2>
+
+      <div class="inner-box">
+        <div class="inner-title">Pena Mínima</div>
+        <div class="grid-4">
+          <label class="field">
+            <span class="field-label">Anos</span>
+            <input id="min-anos" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Meses</span>
+            <input id="min-meses" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Dias</span>
+            <input id="min-dias" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Multa mínima (dias-multa)</span>
+            <input id="min-multa" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+        </div>
+      </div>
+
+      <div id="box-pena-maxima" class="inner-box">
+        <div class="inner-title">Pena Máxima</div>
+        <div class="grid-4">
+          <label class="field">
+            <span class="field-label">Anos</span>
+            <input id="max-anos" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Meses</span>
+            <input id="max-meses" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Dias</span>
+            <input id="max-dias" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Multa máxima (dias-multa)</span>
+            <input id="max-multa" class="input" type="text" inputmode="numeric" placeholder="0" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dosimetria Trifásica -->
+    <section class="card" aria-labelledby="titulo-trifasica">
+      <h2 id="titulo-trifasica" class="card-title">Dosimetria Trifásica</h2>
+
+      <!-- 1ª Fase -->
+      <div class="inner-box phase-row">
+        <div class="phase-left">
+          <label for="input-circ" class="phase-label">1ª Fase — Circunstâncias judiciais desfavoráveis</label>
+          <div class="inline-group">
+            <input id="input-circ" class="input input-w-sm" type="text" inputmode="numeric" placeholder="0" />
+            <span id="hint-fase1" class="hint">(Máx − Mín) ÷ 8 por circunstância</span>
+
+            <div id="seletor-minima-wrap" class="selector-wrap hidden">
+              <label for="input-fracao-minima" class="field-label">Fração/circ.:</label>
+              <div class="combo" id="combo-fracao-minima">
+                <input id="input-fracao-minima" class="input" type="text" value="1/6" aria-label="Fração por circunstância na pena mínima" />
+                <button id="btn-combo-toggle" type="button" class="combo-btn" aria-label="Escolher fração padrão" aria-expanded="false">▼</button>
+                <div id="combo-menu" class="combo-menu hidden" role="listbox" aria-label="Frações sugeridas">
+                  <button type="button" class="combo-option" role="option" data-value="1/8">1/8</button>
+                  <button type="button" class="combo-option" role="option" data-value="1/6">1/6</button>
+                  <button type="button" class="combo-option" role="option" data-value="1/5">1/5</button>
+                  <button type="button" class="combo-option" role="option" data-value="1/4">1/4</button>
+                  <button type="button" class="combo-option" role="option" data-value="1/3">1/3</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-divider" aria-hidden="true"></div>
+        <div class="phase-right" aria-live="polite">
+          <div class="result-label">Pena-Base Calculada</div>
+          <div id="out-fase1-ppl" class="result-ppl">0 anos, 0 meses, 0 dias</div>
+          <div id="out-fase1-multa" class="result-multa">0 dias-multa</div>
+          <div class="result-obs"></div>
+        </div>
+      </div>
+
+      <!-- 2ª Fase -->
+      <div class="inner-box phase-row">
+        <div class="phase-left">
+          <label for="input-fase2" class="phase-label">2ª Fase — Fração (aumento ou diminuição)</label>
+          <div class="inline-group">
+            <input id="input-fase2" class="input input-w-md" type="text" placeholder="Ex: 1/6 ou -1/6" />
+            <span class="hint">Aceita fração, decimal ou % (vazio = 0)</span>
+          </div>
+        </div>
+        <div class="phase-divider" aria-hidden="true"></div>
+        <div class="phase-right" aria-live="polite">
+          <div class="result-label">Pena Intermediária Calculada</div>
+          <div id="out-fase2-ppl" class="result-ppl">0 anos, 0 meses, 0 dias</div>
+          <div id="out-fase2-multa" class="result-multa">0 dias-multa</div>
+          <div id="out-fase2-obs" class="result-obs"></div>
+        </div>
+      </div>
+
+      <!-- 3ª Fase -->
+      <div class="inner-box phase-row">
+        <div class="phase-left">
+          <label for="input-fase3" class="phase-label">3ª Fase — Fração (aumento ou diminuição)</label>
+          <div class="inline-group">
+            <input id="input-fase3" class="input input-w-md" type="text" placeholder="Ex: 1/3 ou -1/3" />
+            <span class="hint">Aceita fração, decimal ou % (vazio = 0)</span>
+          </div>
+        </div>
+        <div class="phase-divider" aria-hidden="true"></div>
+        <div class="phase-right" aria-live="polite">
+          <div class="result-label">Pena Concreta Calculada</div>
+          <div id="out-fase3-ppl" class="result-ppl result-ppl-gold">0 anos, 0 meses, 0 dias</div>
+          <div id="out-fase3-multa" class="result-multa">0 dias-multa</div>
+          <div id="out-fase3-obs" class="result-obs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventual Concurso de Crimes -->
+    <section class="card" aria-labelledby="titulo-concurso">
+      <h2 id="titulo-concurso" class="card-title">Eventual Concurso de Crimes (opcional — clique novamente para desmarcar)</h2>
+
+      <div class="grid-3">
+        <button type="button" class="check-card check-card-compact concurso-btn" data-concurso="material" aria-pressed="false">
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span class="check-title">Concurso Material</span>
+        </button>
+
+        <button type="button" class="check-card check-card-compact concurso-btn" data-concurso="formal" aria-pressed="false">
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span class="check-title">Concurso Formal</span>
+        </button>
+
+        <button type="button" class="check-card check-card-compact concurso-btn" data-concurso="continuidade" aria-pressed="false">
+          <span class="check-box" aria-hidden="true">✓</span>
+          <span class="check-title">Continuidade Delitiva</span>
+        </button>
+      </div>
+
+      <!-- Concurso Formal / Continuidade Delitiva -->
+      <div id="painel-formal-cont" class="inner-box phase-row concurso-section-panel hidden">
+        <div class="phase-left">
+          <label id="lbl-titulo-fc" for="input-frac-concurso" class="phase-label">Fração de aumento</label>
+          <div class="inline-group">
+            <input id="input-frac-concurso" class="input input-w-md" type="text" placeholder="Ex: 1/6 (vazio = 0)" />
+            <span class="hint">Ex.: 1/6 a 2/3 (aplicada à PPL)</span>
+          </div>
+          <div class="inline-group">
+            <label for="input-multas-fc" class="field-label">Multas adicionais (art. 72 CP):</label>
+            <input id="input-multas-fc" class="input input-sm input-w-md" type="text" placeholder="Ex: 15 ou 15+10" />
+            <button id="btn-multa-igual" type="button" class="btn btn-secondary btn-sm">+ Igual</button>
+          </div>
+        </div>
+        <div class="phase-divider" aria-hidden="true"></div>
+        <div class="phase-right" aria-live="polite">
+          <div class="result-label">Pena Total Calculada</div>
+          <div id="out-fc-ppl" class="result-ppl result-ppl-green">0 anos, 0 meses, 0 dias</div>
+          <div id="out-fc-multa" class="result-multa">0 dias-multa</div>
+          <div class="result-obs"></div>
+        </div>
+      </div>
+
+      <!-- Concurso Material -->
+      <div id="painel-material" class="concurso-section-panel hidden">
+        <div class="inner-box material-toolbar">
+          <div class="inline-group">
+            <label for="input-qtd-crimes" class="phase-label">Quantidade de crimes a serem somados:</label>
+            <input id="input-qtd-crimes" class="input input-w-sm" type="text" inputmode="numeric" value="2" />
+          </div>
+          <button id="btn-copiar-crime1" type="button" class="btn btn-secondary">Usar Pena Concreta no Crime 1</button>
+        </div>
+
+        <div id="lista-crimes-material" class="material-list"></div>
+      </div>
+    </section>
+
+    <!-- Rodapé / Pena Total -->
+    <footer id="app-footer" class="card app-footer">
+      <div id="footer-readout" class="footer-readout" aria-live="polite">
+        <div id="lbl-rodape-titulo" class="result-label">Pena Total Final (sem concurso de crimes)</div>
+        <div id="out-rodape-ppl" class="result-ppl result-ppl-green result-ppl-lg">0 anos, 0 meses, 0 dias</div>
+        <div id="out-rodape-multa" class="result-multa">0 dias-multa</div>
+      </div>
+      <div class="footer-actions">
+        <button id="btn-copiar-resumo" type="button" class="btn btn-primary">Copiar resumo da dosimetria</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="./dosimetria.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
